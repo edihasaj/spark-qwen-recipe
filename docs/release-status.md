@@ -6,8 +6,10 @@ read_when:
 
 # Release status
 
-The repository is a local draft. No GitHub repository, image or announcement
-has been published by this preparation task.
+Version 0.1.0 is the first public preview of this operations recipe. It includes
+the thermal setup and sampler, documented serving settings and retained
+observations. It does not include a derived runtime image or an automated
+installation of the complete serving stack.
 
 The self-contained portion is the clock-cap unit, its setup/rollback instructions
 and the read-only sampler. The serving profile records a working local setup but
@@ -27,6 +29,5 @@ Before announcing the complete recipe:
 - Verify boot persistence during an authorized maintenance window. An enabled unit
   is not evidence that the setting survived an actual reboot.
 
-The existing fleet maintenance hold remains separate from local draft preparation.
-This preparation does not run inference, restart a Spark, deploy a worker or resume
-the aligned-cache experiment. Those operations wait for explicit maintenance release.
+Publishing this recipe does not deploy a worker or change a running Spark.
+Runtime qualification and reboot checks require a separate maintenance window.

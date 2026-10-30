@@ -5,14 +5,14 @@ DGX Sparks, built on [eugr/spark-vllm-docker](https://github.com/eugr/spark-vllm
 The goal is useful coding throughput with a conservative GPU clock ceiling and
 observable temperatures during sustained use.
 
-**Status: local public-release draft.** The clock-cap unit and temperature
+**Status: v0.1.0 public preview.** The clock-cap unit and temperature
 sampler are self-contained. Reproducing the complete serving stack still needs
 a public build of the qualified runtime repairs. The required image is not
 published here. See [release status](docs/release-status.md).
 
 ## What this adds
 
-- A 2,200 MHz graphics-clock ceiling that persists through normal boot, with
+- A 2,200 MHz graphics-clock ceiling configured to apply at boot, with
   verification and explicit rollback.
 - A serving profile selected for coding work: ten slots per Spark, a 4,096-token
   prefill budget, MTP depth four and prefix caching disabled after exact tool-input
@@ -39,6 +39,11 @@ model split across two devices. Twenty configured slots do not promise twenty
 simultaneous full-context requests: each worker shares memory and token budgets.
 
 ## Start here
+
+```sh
+git clone https://github.com/edihasaj/spark-qwen-recipe.git
+cd spark-qwen-recipe
+```
 
 1. Read [the profile and upstream pins](docs/serving-profile.md).
 2. Follow [the thermal setup](docs/thermal.md) to apply, inspect or revert the cap.
