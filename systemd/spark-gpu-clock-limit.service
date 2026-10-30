@@ -1,0 +1,14 @@
+[Unit]
+Description=DGX Spark GPU graphics clock ceiling (2200 MHz)
+After=systemd-modules-load.service nvidia-persistenced.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nvidia-smi -i 0 -lgc 0,2200
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
