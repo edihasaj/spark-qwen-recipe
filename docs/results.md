@@ -6,7 +6,7 @@ read_when:
 
 # Retained observations
 
-These observations come from retained local qualification on 29–30 October
+These observations come from retained local qualification on 29 October–1 November
 2026. This draft summarizes them without publishing private fleet topology or
 raw operational transcripts. A sanitized independently reproducible evidence
 bundle remains a release requirement.
@@ -59,6 +59,33 @@ observed in that investigation. Repeated uncached prefill remains a hypothesis
 for the long calls. The clock cap and smaller prefill chunks have not established
 a fix for coding-worker completion time.
 
-Prefix caching remains disabled because exact cached tool-input replays failed.
-An aligned-cache trial is prepared but unstarted. It is not part of the admitted
-profile, and no cache-related speedup is claimed.
+The workers were confirmed to have prefix caching disabled after the earlier exact
+input failures. The subsequent qualification below measures an aligned-cache
+profile; it does not establish every cause of an agent that appears stalled.
+
+## Aligned prefix caching
+
+On November 1, a fenced baseline/candidate comparison kept the immutable runtime,
+model, ten slots, 4,096-token prefill budget, FP8 KV, MTP depth four and graphics
+clock ceiling fixed. The candidate enabled prefix caching with
+`--mamba-cache-mode align --recurrent-checkpoint-policy aligned` and
+`--enable-prompt-tokens-details`.
+
+Both profiles passed all 24 exact tool-input requests, including repeated multiline
+arguments and three concurrent, three-turn tool loops at each long-context size.
+The warm measurements are complete requests, including streamed tool output.
+
+| Approximate input | Uncached median warm request | Aligned median warm request | Minimum reported warm cache reuse |
+| --- | ---: | ---: | ---: |
+| 32k tokens | 46.96 s | 12.44 s | 82.65% |
+| 49k tokens | 68.15 s | 10.28 s | 91.67% |
+
+Process identity, idle boundaries and exact prompt/output counter deltas
+established isolation, with no preemptions and at least 18 GiB available memory
+at the measured group boundaries. Independent review checked correctness,
+restoration and promotion recovery.
+
+These synthetic results qualify this pinned local profile. They do not promise
+cache hits after a restart, twenty simultaneous full-context requests, the same
+speedup on arbitrary coding tasks, or compatibility of an unpublished runtime
+build. Every recreated worker still needs the exact-input and cache-usage gates.

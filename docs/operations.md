@@ -35,10 +35,18 @@ This is an operating contract, not an unattended updater supplied by this draft.
    Retain the original; fail closed on unknown ownership or configuration drift.
 5. Qualify authentication, Responses, streaming terminals, typed tools, exact
    multiline arguments, structured outputs, long contexts and distinct concurrent
-   sessions. Model-generated commands must never execute in these checks.
+   sessions. For prefix caching, verify exact tool arguments after repeated warm
+   requests and interleaved sessions, and require provider-reported cached tokens
+   on subsequent turns. Stable routing alone does not prove cache reuse.
+   Model-generated commands must never execute in these checks.
 6. Readmit the candidate only after qualification and verify every router's worker
    list, drain markers and advertised capacity. For rejection, restore the exact
    original, verify health, then reopen routes.
+
+Record qualification and the decision to admit durably before opening a route.
+After a candidate may have served users, recovery must preserve that candidate
+and finish admission. Replacing it with the old container requires a fresh drain;
+an old automatic rollback must not stop new user work.
 
 The retained startup procedure uses an 8 GiB available-memory guard; admission
 studies also check memory floors. A public controller implementing this full

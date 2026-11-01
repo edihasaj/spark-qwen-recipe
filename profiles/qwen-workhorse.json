@@ -16,13 +16,19 @@
     "max_model_len": 262144,
     "max_num_seqs": 10,
     "max_num_batched_tokens": 4096,
-    "enable_prefix_caching": false,
+    "enable_prefix_caching": true,
     "enable_chunked_prefill": true,
-    "speculative_config": {"method": "mtp", "num_speculative_tokens": 4},
+    "speculative_config": {
+      "method": "mtp",
+      "num_speculative_tokens": 4
+    },
     "kv_cache_dtype": "fp8",
     "quantization": "modelopt_mixed",
     "load_format": "b12x",
-    "gpu_memory_utilization": 0.8
+    "gpu_memory_utilization": 0.8,
+    "mamba_cache_mode": "align",
+    "recurrent_checkpoint_policy": "aligned",
+    "enable_prompt_tokens_details": true
   },
   "environment": {
     "PYTORCH_ALLOC_CONF": "per_process_memory_fraction:0.8",

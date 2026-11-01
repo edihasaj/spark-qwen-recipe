@@ -15,8 +15,8 @@ published here. See [release status](docs/release-status.md).
 - A 2,200 MHz graphics-clock ceiling configured to apply at boot, with
   verification and explicit rollback.
 - A serving profile selected for coding work: ten slots per Spark, a 4,096-token
-  prefill budget, MTP depth four and prefix caching disabled after exact tool-input
-  replay failures.
+  prefill budget, MTP depth four and aligned prefix caching qualified with exact
+  tool-input replay checks.
 - A read-only temperature sampler that records no prompts or model output.
 - The measured tradeoff between smaller prefill chunks and completed work.
 - A drain-and-qualify procedure that preserves active user requests.

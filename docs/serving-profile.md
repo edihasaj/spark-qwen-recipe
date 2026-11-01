@@ -17,7 +17,7 @@ repairs beyond the upstream base, and their complete public build is pending.
 | Scheduler slots | 10 per Spark. | Selected by a retained 8/10/12-slot comparison; this is a configured limit, not a guarantee of equal per-session speed. |
 | Context limit | 262,144 tokens. | Client limits must agree. Admission checks around 95k tokens do not establish every workload at the maximum. |
 | Prefill budget | 4,096 tokens. | Smaller chunks delayed completed work in the measured comparison. |
-| Prefix caching | Disabled. | Repeated cached named-tool calls changed exact multiline input. |
+| Prefix caching | Enabled with aligned recurrent checkpoints and prompt-token details. | The November 1 local qualification preserved exact tool input and reported warm reuse. Ordinary caching had previously failed those checks. |
 | Speculation | MTP, depth 4. | Kept fixed during the prefill comparison. |
 | KV cache | FP8. | Kept fixed during the retained qualification. |
 | Kernel preparation | `B12X_AUTOTUNE_EFFORT=off`. | Uses heuristic preparation; a controlled comparison with full tuning remains unmeasured. |
@@ -36,6 +36,10 @@ machine is not a downloadable build. Before release, these changes need a source
 public build, tests and clean-machine qualification. This draft does not substitute
 the upstream image for that qualified runtime.
 
-Aligned prefix caching remains an untested deployment candidate. Keep it outside
-the selected profile until exact input integrity, real cache reuse and completed
-tool-loop timing pass independent qualification.
+The November 1 aligned-cache qualification passed exact input integrity, measured
+warm cache reuse and completed tool loops on the qualified local runtime. Use
+`--enable-prefix-caching --mamba-cache-mode align
+--recurrent-checkpoint-policy aligned --enable-prompt-tokens-details` together.
+See [the measured results](results.md#aligned-prefix-caching). This does not
+qualify the raw upstream image or replace the missing public runtime build.
+An explicit uncached rollback profile uses `--no-enable-prefix-caching`.
