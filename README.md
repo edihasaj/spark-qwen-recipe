@@ -1,5 +1,13 @@
 # Qwen coding workers on DGX Spark
 
+## Set up with your AI agent
+
+Give this to your AI agent: [agent-ready.md](https://raw.githubusercontent.com/edihasaj/spark-qwen-recipe/main/agent-ready.md)
+
+```
+Set me up on spark-qwen-recipe: https://raw.githubusercontent.com/edihasaj/spark-qwen-recipe/main/agent-ready.md
+```
+
 An operations recipe for running Qwen coding workers on one or two
 DGX Sparks, built on [eugr/spark-vllm-docker](https://github.com/eugr/spark-vllm-docker).
 The goal is useful coding throughput with a conservative GPU clock ceiling and
